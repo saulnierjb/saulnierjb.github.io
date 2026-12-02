@@ -830,3 +830,57 @@ body {
     0%, 70% { opacity: 1; }
     100% { opacity: 0; }
 }
+
+/* ============================
+   Lighter entries (2026-12-02): no frame around research and
+   conference entries, a thin line between them instead, and the
+   keywords as one quiet line of text instead of pills
+   ============================ */
+.research-card,
+.conf-card {
+    background: none;
+    border: none;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 28px 0;
+    margin-bottom: 0;
+}
+
+.section-title + .research-card,
+.section-title + .conf-card {
+    border-top: none;
+    padding-top: 0;
+}
+
+.research-card:hover,
+.conf-card:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.tags {
+    gap: 0;
+    margin-bottom: 14px;
+}
+
+.tag {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    letter-spacing: 0;
+}
+
+.tag + .tag::before {
+    content: '·';
+    margin: 0 8px;
+    color: var(--color-text-light);
+}
+
+@media (max-width: 640px) {
+    .research-card,
+    .conf-card {
+        padding: 24px 0;
+    }
+}
