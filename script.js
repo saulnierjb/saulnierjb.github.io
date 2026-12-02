@@ -49,6 +49,16 @@ const observer = new IntersectionObserver(
 document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
 
 // ============================
+// Header movies: still poster frames only if the visitor asks for reduced motion
+// ============================
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.hero-themes video').forEach((v) => {
+        v.removeAttribute('autoplay');
+        v.pause();
+    });
+}
+
+// ============================
 // Dark Mode Toggle
 // ============================
 const toggle = document.getElementById('theme-toggle');
