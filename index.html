@@ -7,7 +7,7 @@
     <meta name="description" content="Jean-Baptiste Saulnier, quantitative biologist at the Institute of Plant and Microbial Biology (IPMB), Academia Sinica, Taiwan. Membrane potential in Bacillus subtilis biofilms.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -61,6 +61,40 @@
                 </div>
             </div>
         </div>
+
+        <!-- JB's two lines of work, shown with his own movies (sources listed in assets/hero/README.md) -->
+        <div class="hero-themes fade-in fade-in-delay-2">
+            <div class="theme">
+                <h2 class="theme-title">Collective motion</h2>
+                <div class="theme-media">
+                    <figure>
+                        <video src="assets/hero/collective-experiment.mp4" poster="assets/hero/collective-experiment.jpg" autoplay muted loop playsinline aria-label="Myxococcus xanthus colony, transition between rippling and swarming, phase contrast"></video>
+                        <figcaption>Experiment: rippling to swarming transition</figcaption>
+                    </figure>
+                    <figure>
+                        <video src="assets/hero/collective-simulation.mp4" poster="assets/hero/collective-simulation.jpg" autoplay muted loop playsinline aria-label="Simulation of the rippling to swarming transition"></video>
+                        <figcaption>Simulation of the same transition</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="theme">
+                <h2 class="theme-title">Cell polarity</h2>
+                <div class="theme-media">
+                    <figure>
+                        <video src="assets/hero/polarity-phase-contrast.mp4" poster="assets/hero/polarity-phase-contrast.jpg" autoplay muted loop playsinline aria-label="A Myxococcus xanthus cell reversing its direction of motion, phase contrast"></video>
+                        <figcaption>Reversal, phase contrast</figcaption>
+                    </figure>
+                    <figure>
+                        <video src="assets/hero/polarity-sgmx.mp4" poster="assets/hero/polarity-sgmx.jpg" autoplay muted loop playsinline aria-label="SgmX fluorescence switching from one pole to the other in a Myxococcus xanthus cell"></video>
+                        <figcaption>SgmX, polarity reversal</figcaption>
+                    </figure>
+                    <figure class="wide" style="--ar: 1.515">
+                        <video src="assets/hero/polarity-model.mp4" poster="assets/hero/polarity-model.jpg" autoplay muted loop playsinline aria-label="Simulated cell, membrane MglB along the cell, beside its trajectory in the MglB-RomR phase plane"></video>
+                        <figcaption>Model: cell and phase plane</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
     </header>
 
     <!-- About -->
@@ -79,20 +113,24 @@
 
             <div class="research-card fade-in">
                 <div class="research-label">Postdoc — Academia Sinica, Taiwan (2025–present)</div>
-                <h3>Membrane potential dynamics in <em>Bacillus subtilis</em> biofilms</h3>
+                <h3>Cell polarity and motility in <em>Myxococcus xanthus</em></h3>
                 <div class="tags">
-                    <span class="tag"><em>Bacillus subtilis</em></span>
-                    <span class="tag">Membrane Potential</span>
+                    <span class="tag"><em>Myxococcus xanthus</em></span>
+                    <span class="tag">Cell Polarity</span>
                     <span class="tag">Mathematical Modeling</span>
+                    <span class="tag">Microfluidics</span>
                 </div>
                 <p>
-                    I study how membrane potential is regulated in <em>Bacillus subtilis</em>, from individual cells to biofilm communities. To tackle this, I combine several complementary approaches:
+                    I study cell polarity in <em>Myxococcus xanthus</em> and how it connects to collective motion: the Frz polarity system drives the motility of each cell, and cell motility in turn drives the collective movements of the population. To tackle this, I combine several complementary approaches:
                 </p>
                 <ul>
-                    <li><strong>Mathematical modeling</strong> — developing and analyzing equations to capture the biophysics of membrane potential regulation</li>
-                    <li><strong>Microfluidics</strong> — designing and fabricating custom microfluidic chips to constrain biofilm growth in two dimensions</li>
-                    <li><strong>Multiscale microscopy</strong> — imaging biofilms at both macroscopic and single-cell resolution to connect collective patterns to individual cell behavior</li>
+                    <li><strong>Mathematical modeling</strong> — reaction-diffusion models of the polarity proteins, read through the geometry of their phase plane</li>
+                    <li><strong>Fluorescence microscopy</strong> — following polar proteins such as SgmX as they switch from one cell pole to the other</li>
+                    <li><strong>Microfluidics</strong> — designing custom microfluidic chips that build controlled environments, to see how cells of different mutants, with their different reversals, manage to move through them</li>
                 </ul>
+                <p class="research-note">
+                    Fellowship: <a href="https://www.sinica.edu.tw/en/news_content/56/4064" target="_blank" rel="noopener">Academia Sinica Postdoctoral Scholar Program</a>, 2027–2028.
+                </p>
             </div>
 
             <div class="research-card fade-in">
@@ -183,6 +221,16 @@
     <section class="section section-alt" id="conferences">
         <div class="container">
             <h2 class="section-title fade-in">Conferences</h2>
+
+            <article class="conf-card fade-in" id="jmc-2026">
+                <div class="conf-card-header">
+                    <div class="conf-label">October 2026 — Toulouse</div>
+                    <div class="conf-roles">
+                        <span class="conf-list-role">Talk</span>
+                    </div>
+                </div>
+                <h3>Journées de la Matière Condensée (JMC 2026)</h3>
+            </article>
 
             <article class="conf-card fade-in" id="qmicrobio-2026">
                 <div class="conf-card-header">

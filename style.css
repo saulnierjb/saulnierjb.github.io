@@ -2,41 +2,43 @@
    Variables & Reset
    ============================ */
 :root {
-    --color-bg: #faf9f7;
-    --color-bg-alt: #f2efe9;
-    --color-text: #1a1a1a;
-    --color-text-light: #6b6560;
-    --color-accent: #8b5e34;
-    --color-accent-hover: #6d4826;
-    --color-accent-light: #f5ede4;
-    --color-border: #e0dbd4;
+    /* Cool grey paper and a muted petrol blue, in place of the beige and
+       brown that AI-made pages use by default */
+    --color-bg: #f8f9f9;
+    --color-bg-alt: #edf1f2;
+    --color-text: #1a1f21;
+    --color-text-light: #5a6568;
+    --color-accent: #2e6170;
+    --color-accent-hover: #224a56;
+    --color-accent-light: #e2edf0;
+    --color-border: #d9e1e3;
     --color-card: #ffffff;
-    --color-nav-bg: rgba(250, 249, 247, 0.85);
-    --color-hero-gradient: linear-gradient(135deg, #f5ede4 0%, #f2efe9 50%, #faf9f7 100%);
-    --color-canvas-dot: rgba(139, 94, 52, 0.06);
-    --color-canvas-line: rgba(139, 94, 52, 0.1);
-    --color-shadow: rgba(139, 94, 52, 0.15);
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-serif: 'Playfair Display', Georgia, serif;
+    --color-nav-bg: rgba(248, 249, 249, 0.88);
+    --color-hero-gradient: linear-gradient(135deg, #e2edf0 0%, #edf1f2 50%, #f8f9f9 100%);
+    --color-canvas-dot: rgba(46, 97, 112, 0.06);
+    --color-canvas-line: rgba(46, 97, 112, 0.1);
+    --color-shadow: rgba(46, 97, 112, 0.15);
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
     --max-width: 840px;
     --nav-height: 60px;
 }
 
 [data-theme="dark"] {
-    --color-bg: #12100e;
-    --color-bg-alt: #1c1916;
-    --color-text: #e8e2da;
-    --color-text-light: #a09686;
-    --color-accent: #d4a56a;
-    --color-accent-hover: #e4bd88;
-    --color-accent-light: #2a2118;
-    --color-border: #302a24;
-    --color-card: #1e1b17;
-    --color-nav-bg: rgba(18, 16, 14, 0.85);
-    --color-hero-gradient: linear-gradient(135deg, #2a2118 0%, #1c1916 50%, #12100e 100%);
-    --color-canvas-dot: rgba(212, 165, 106, 0.07);
-    --color-canvas-line: rgba(212, 165, 106, 0.12);
-    --color-shadow: rgba(212, 165, 106, 0.15);
+    --color-bg: #0f1415;
+    --color-bg-alt: #161c1e;
+    --color-text: #e2e8e9;
+    --color-text-light: #9aa7aa;
+    --color-accent: #7fb6c3;
+    --color-accent-hover: #a2cbd5;
+    --color-accent-light: #1b2a2e;
+    --color-border: #263134;
+    --color-card: #161d1f;
+    --color-nav-bg: rgba(15, 20, 21, 0.85);
+    --color-hero-gradient: linear-gradient(135deg, #1b2a2e 0%, #161c1e 50%, #0f1415 100%);
+    --color-canvas-dot: rgba(127, 182, 195, 0.07);
+    --color-canvas-line: rgba(127, 182, 195, 0.12);
+    --color-shadow: rgba(127, 182, 195, 0.15);
 }
 
 *, *::before, *::after {
@@ -827,4 +829,220 @@ body {
 @keyframes tooltip-fade {
     0%, 70% { opacity: 1; }
     100% { opacity: 0; }
+}
+
+/* ============================
+   Lighter entries (2026-12-02): no frame around research and
+   conference entries, a thin line between them instead, and the
+   keywords as one quiet line of text instead of pills
+   ============================ */
+.research-card,
+.conf-card {
+    background: none;
+    border: none;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 28px 0;
+    margin-bottom: 0;
+}
+
+.section-title + .research-card,
+.section-title + .conf-card {
+    border-top: none;
+    padding-top: 0;
+}
+
+.research-card:hover,
+.conf-card:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.tags {
+    gap: 0;
+    margin-bottom: 14px;
+}
+
+.tag {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    letter-spacing: 0;
+}
+
+.tag + .tag::before {
+    content: '·';
+    margin: 0 8px;
+    color: var(--color-text-light);
+}
+
+@media (max-width: 640px) {
+    .research-card,
+    .conf-card {
+        padding: 24px 0;
+    }
+}
+
+/* ============================
+   Header movies: JB's two lines of work, all tiles of the SAME HEIGHT, so
+   their bottoms line up. Each tile's width is its width-to-height ratio
+   (--ar: 1 for the square movies, 1.515 for the model) times a common unit;
+   each group grows by the sum of its ratios, with its inner gaps as basis,
+   so the unit is the same in both groups.
+   ============================ */
+.hero-themes {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 32px;
+}
+
+.theme {
+    min-width: 0;
+}
+
+.theme:first-child {
+    flex: 2 1 12px;          /* two squares, one 12px gap */
+}
+
+.theme:last-child {
+    flex: 3.515 1 24px;      /* two squares and the model (1.515), two 12px gaps */
+}
+
+.theme-title {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.theme-media {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.theme-media figure {
+    flex: var(--ar, 1) 1 0;
+    min-width: 0;
+    margin: 0;
+}
+
+.theme-media video {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+    background: #000;
+}
+
+.theme-media figcaption {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+/* Narrow phones: the menu does not fit next to the name, which the header shows anyway */
+@media (max-width: 480px) {
+    .nav-name {
+        display: none;
+    }
+
+    .nav-inner {
+        justify-content: flex-end;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 760px) {
+    .hero-themes {
+        flex-direction: column;
+        gap: 28px;
+        margin-top: 36px;
+    }
+
+    .theme:first-child,
+    .theme:last-child {
+        flex: none;
+    }
+
+    /* Phones: two squares side by side, the model on its own row */
+    .theme-media {
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+
+    .theme-media figure.wide {
+        flex-basis: 100%;
+    }
+}
+
+/* The fellowship line under the postdoc card */
+.research-note {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.research-note a {
+    color: var(--color-accent);
+}
+
+/* Conference materials as small direct links (JB, 2026-12-02): one line,
+   icon + name + file size, the size of the publication links */
+.conf-materials {
+    gap: 8px;
+}
+
+.conf-material {
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.825rem;
+}
+
+.conf-material:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.conf-material svg {
+    width: 14px;
+    height: 14px;
+}
+
+.conf-material-text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.conf-material-label {
+    font-size: 0.825rem;
+}
+
+.conf-material-meta {
+    font-size: 0.7rem;
+}
+
+@media (max-width: 640px) {
+    .conf-materials {
+        flex-direction: row;
+    }
+
+    .conf-material {
+        width: auto;
+    }
 }
