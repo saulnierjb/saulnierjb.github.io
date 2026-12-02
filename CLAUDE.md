@@ -20,7 +20,9 @@ No build step, no dependencies, no package manager. Just edit and reload.
 - `index.html` — single-page structure with sections: hero, about, research, publications, contact
 - `style.css` — all styles with CSS custom properties in `:root` for light theme and `[data-theme="dark"]` for dark theme
 - `script.js` — scroll fade-in animations (IntersectionObserver), dark mode toggle (persisted in localStorage), animated background canvas (subtle cell network pattern)
-- Fonts loaded from Google Fonts (Inter + Playfair Display)
+- Fonts loaded from Google Fonts: IBM Plex Sans (text) + Source Serif 4 (headings). Inter + Playfair Display and the beige/brown palette were dropped on 2026-12-02 because they are the default look of AI-made pages; keep away from them
+- Palette (2026-12-02): cool grey paper and a muted petrol blue accent (`--color-accent: #2e6170`); research and conference entries have no card frame, keywords are one grey line of text, not pills
+- Header movies (2026-12-02): JB's two lines of work, collective motion and cell polarity, as five movies under the photo (`.hero-themes`), all the same height (each tile's width comes from its `--ar` ratio). Web copies in `assets/hero/`, the source of each in `assets/hero/README.md`; the wide model movie is made by `myxo_plane_wide.py` in the presentations repo
 - Responsive design with a 640px mobile breakpoint
 
 ## Theming
@@ -47,7 +49,7 @@ No build step, no dependencies, no package manager. Just edit and reload.
 
 The `#conferences` section combines two layouts:
 
-- **Featured cards** (`.conf-card`) for conferences with attached materials. Each card has a `#qmicrobio-<year>`-style anchor for QR-code deep-linking, optional role badges (`Talk` / `Poster`), and a `.conf-materials` row of buttons linking to files under `assets/conferences/<slug>/`.
+- **Featured cards** (`.conf-card`) for recent conferences, most recent FIRST (JB, 2026-12-02: JMC 2026 was missed when it sat below older cards), with or without attached materials. Each card has a `#qmicrobio-<year>`-style anchor for QR-code deep-linking, optional role badges (`Talk` / `Poster`), and a `.conf-materials` row of small one-line links (icon, name, file size) linking to files under `assets/conferences/<slug>/`.
 - **Compact list** (`.conf-list` / `.conf-list-item`) below, for past conferences without materials.
 
 When adding posters or videos:
