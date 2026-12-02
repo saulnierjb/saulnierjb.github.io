@@ -989,3 +989,13 @@ body {
         flex-basis: 100%;
     }
 }
+
+/* The fellowship line under the postdoc card */
+.research-note {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.research-note a {
+    color: var(--color-accent);
+}
