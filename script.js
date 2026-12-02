@@ -32,23 +32,6 @@ if (revealBtn) {
 }
 
 // ============================
-// Scroll Animations (IntersectionObserver)
-// ============================
-const observer = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-);
-
-document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
-
-// ============================
 // Dark Mode Toggle
 // ============================
 const toggle = document.getElementById('theme-toggle');
@@ -77,129 +60,111 @@ toggle.addEventListener('click', () => {
     html.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
     updateThemeToggleLabel();
+    readColors();
     drawCanvas(); // redraw with new colors
 });
 
 // ============================
-// Background Canvas — Floating Rod-Shaped Bacteria
+// Header canvas: rod-shaped cells drawn as hairline outlines,
+// drifting slowly along their long axis. Static if the visitor
+// asks for reduced motion.
 // ============================
 const canvas = document.getElementById('bg-canvas');
 const ctx = canvas.getContext('2d');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let bacteria = [];
-const BACTERIA_COUNT = 28;
+let lineColor = '';
+
+function readColors() {
+    lineColor = getComputedStyle(document.documentElement).getPropertyValue('--color-canvas-line').trim();
+}
+
+function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 
 function generateBacteria() {
+    const rect = canvas.getBoundingClientRect();
+    // About one cell per 9000 px^2 of header
+    const count = Math.round((rect.width * rect.height) / 9000);
     bacteria = [];
-    for (let i = 0; i < BACTERIA_COUNT; i++) {
-        const length = 18 + Math.random() * 24;
-        const isDividing = Math.random() < 0.2;
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.04 + Math.random() * 0.06;
         bacteria.push({
-            x: Math.random(),
-            y: Math.random(),
-            angle: Math.random() * Math.PI * 2,
-            length: length,
-            width: 5 + Math.random() * 3,
-            // Slow drift + gentle rotation
-            vx: (Math.random() - 0.5) * 0.00002,
-            vy: (Math.random() - 0.5) * 0.00002,
-            vAngle: (Math.random() - 0.5) * 0.0002,
-            isDividing: isDividing,
-            divisionProgress: isDividing ? 0.3 + Math.random() * 0.5 : 0,
-            opacity: 0.4 + Math.random() * 0.5,
+            x: Math.random() * rect.width,
+            y: Math.random() * rect.height,
+            angle: angle,
+            length: 16 + Math.random() * 18,
+            width: 5 + Math.random() * 1.5,
+            speed: speed,
+            turn: (Math.random() - 0.5) * 0.0015,
+            septum: Math.random() < 0.15,
         });
     }
 }
 
-function drawBacterium(x, y, angle, length, width, isDividing, divisionProgress, opacity, fillColor, strokeColor) {
+function drawRod(b) {
+    const r = b.width / 2;
+    const half = b.length / 2;
     ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.globalAlpha = opacity;
-
-    const r = width / 2;
-    const halfLen = length / 2;
-
-    // Main rod body with rounded caps
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.angle);
     ctx.beginPath();
-    ctx.moveTo(-halfLen + r, -r);
-    ctx.lineTo(halfLen - r, -r);
-    ctx.arc(halfLen - r, 0, r, -Math.PI / 2, Math.PI / 2);
-    ctx.lineTo(-halfLen + r, r);
-    ctx.arc(-halfLen + r, 0, r, Math.PI / 2, (3 * Math.PI) / 2);
+    ctx.moveTo(-half + r, -r);
+    ctx.lineTo(half - r, -r);
+    ctx.arc(half - r, 0, r, -Math.PI / 2, Math.PI / 2);
+    ctx.lineTo(-half + r, r);
+    ctx.arc(-half + r, 0, r, Math.PI / 2, (3 * Math.PI) / 2);
     ctx.closePath();
-    ctx.fillStyle = fillColor;
-    ctx.fill();
-    ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = 0.8;
-    ctx.stroke();
-
-    // Division septum (pinch in the middle)
-    if (isDividing) {
-        const pinch = divisionProgress * r * 0.7;
-        ctx.beginPath();
-        ctx.moveTo(0, -r + pinch);
-        ctx.lineTo(0, r - pinch);
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-
-        // Slight pinch shape on the outline
-        ctx.beginPath();
-        ctx.ellipse(0, -r, 1.5, pinch, 0, 0, Math.PI * 2);
-        ctx.fillStyle = fillColor;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(0, r, 1.5, pinch, 0, 0, Math.PI * 2);
-        ctx.fillStyle = fillColor;
-        ctx.fill();
+    if (b.septum) {
+        ctx.moveTo(0, -r);
+        ctx.lineTo(0, r);
     }
-
-    ctx.globalAlpha = 1;
+    ctx.stroke();
     ctx.restore();
 }
 
 function drawCanvas() {
-    const w = (canvas.width = window.innerWidth);
-    const h = (canvas.height = window.innerHeight);
-    ctx.clearRect(0, 0, w, h);
-
-    const style = getComputedStyle(document.documentElement);
-    const fillColor = style.getPropertyValue('--color-canvas-dot').trim();
-    const strokeColor = style.getPropertyValue('--color-canvas-line').trim();
-
-    bacteria.forEach((b) => {
-        drawBacterium(
-            b.x * w,
-            b.y * h,
-            b.angle,
-            b.length,
-            b.width,
-            b.isDividing,
-            b.divisionProgress,
-            b.opacity,
-            fillColor,
-            strokeColor
-        );
-    });
+    const rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.strokeStyle = lineColor;
+    ctx.lineWidth = 0.9;
+    bacteria.forEach(drawRod);
 }
 
-function animate() {
+function step() {
+    const rect = canvas.getBoundingClientRect();
+    const m = 30;
     bacteria.forEach((b) => {
-        b.x += b.vx;
-        b.y += b.vy;
-        b.angle += b.vAngle;
-        // Wrap around edges
-        if (b.x < -0.05) b.x = 1.05;
-        if (b.x > 1.05) b.x = -0.05;
-        if (b.y < -0.05) b.y = 1.05;
-        if (b.y > 1.05) b.y = -0.05;
+        b.angle += b.turn;
+        b.x += Math.cos(b.angle) * b.speed;
+        b.y += Math.sin(b.angle) * b.speed;
+        if (b.x < -m) b.x = rect.width + m;
+        if (b.x > rect.width + m) b.x = -m;
+        if (b.y < -m) b.y = rect.height + m;
+        if (b.y > rect.height + m) b.y = -m;
     });
     drawCanvas();
-    requestAnimationFrame(animate);
+    requestAnimationFrame(step);
 }
 
+readColors();
+resizeCanvas();
 generateBacteria();
-animate();
+if (reduceMotion) {
+    drawCanvas();
+} else {
+    step();
+}
 
-window.addEventListener('resize', drawCanvas);
+window.addEventListener('resize', () => {
+    resizeCanvas();
+    generateBacteria();
+    drawCanvas();
+});
