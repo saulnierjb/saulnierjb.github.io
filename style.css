@@ -999,3 +999,50 @@ body {
 .research-note a {
     color: var(--color-accent);
 }
+
+/* Conference materials as small direct links (JB, 2026-12-02): one line,
+   icon + name + file size, the size of the publication links */
+.conf-materials {
+    gap: 8px;
+}
+
+.conf-material {
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.825rem;
+}
+
+.conf-material:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.conf-material svg {
+    width: 14px;
+    height: 14px;
+}
+
+.conf-material-text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.conf-material-label {
+    font-size: 0.825rem;
+}
+
+.conf-material-meta {
+    font-size: 0.7rem;
+}
+
+@media (max-width: 640px) {
+    .conf-materials {
+        flex-direction: row;
+    }
+
+    .conf-material {
+        width: auto;
+    }
+}
