@@ -886,8 +886,11 @@ body {
 }
 
 /* ============================
-   Header movies: JB's two lines of work, five tiles of equal width
-   (2 for collective motion, 3 for cell polarity), wider than the text column
+   Header movies: JB's two lines of work, all tiles of the SAME HEIGHT, so
+   their bottoms line up. Each tile's width is its width-to-height ratio
+   (--ar: 1 for the square movies, 1.515 for the model) times a common unit;
+   each group grows by the sum of its ratios, with its inner gaps as basis,
+   so the unit is the same in both groups.
    ============================ */
 .hero-themes {
     position: relative;
@@ -895,9 +898,20 @@ body {
     max-width: 1100px;
     margin: 48px auto 0;
     padding: 0 24px;
-    display: grid;
-    grid-template-columns: 2fr 3fr;
+    display: flex;
     gap: 32px;
+}
+
+.theme {
+    min-width: 0;
+}
+
+.theme:first-child {
+    flex: 2 1 12px;          /* two squares, one 12px gap */
+}
+
+.theme:last-child {
+    flex: 3.515 1 24px;      /* two squares and the model (1.515), two 12px gaps */
 }
 
 .theme-title {
@@ -913,14 +927,14 @@ body {
 }
 
 .theme-media {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
+    display: flex;
     gap: 12px;
-    align-items: start;
+    align-items: flex-start;
 }
 
 .theme-media figure {
+    flex: var(--ar, 1) 1 0;
+    min-width: 0;
     margin: 0;
 }
 
@@ -955,13 +969,23 @@ body {
 
 @media (max-width: 760px) {
     .hero-themes {
-        grid-template-columns: minmax(0, 1fr);
+        flex-direction: column;
         gap: 28px;
         margin-top: 36px;
     }
 
+    .theme:first-child,
+    .theme:last-child {
+        flex: none;
+    }
+
+    /* Phones: two squares side by side, the model on its own row */
     .theme-media {
-        grid-auto-flow: row;
-        grid-template-columns: 1fr 1fr;
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+
+    .theme-media figure.wide {
+        flex-basis: 100%;
     }
 }
