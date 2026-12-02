@@ -29,16 +29,13 @@
         </div>
     </nav>
 
-    <!-- Header: photo in the left column, identity in the right one; rod-shaped cells drift behind -->
+    <!-- Header: identity on the left, JB's own microscopy data on the right -->
     <header class="hero">
-        <canvas id="bg-canvas" aria-hidden="true"></canvas>
-        <div class="page grid hero-grid">
-            <div class="hero-photo">
-                <img src="photos/JeanBaptisteSaulnier_LCB_full.jpg" alt="Jean-Baptiste Saulnier">
-            </div>
+        <div class="page hero-grid">
             <div class="hero-text">
+                <p class="hero-kicker">Quantitative Biologist</p>
                 <h1>Jean&#8209;Baptiste Saulnier</h1>
-                <p class="hero-title">Quantitative Biologist</p>
+                <p class="hero-statement">How collective phenomena emerge from the mechanics, signaling, and decision-making of individual bacterial cells.</p>
                 <p class="hero-affiliation">Institute of Plant and Microbial Biology (IPMB)<br>Academia Sinica, Taipei, Taiwan</p>
                 <p class="hero-links">
                     <button type="button" class="link-button" id="email-hero">Email</button>
@@ -47,6 +44,11 @@
                     <a href="https://scholar.google.com/citations?user=rqcY9EEAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
                 </p>
             </div>
+            <figure class="hero-media">
+                <video id="hero-video" src="assets/header/biofilm-loop.mp4" poster="assets/header/biofilm-poster.jpg" autoplay muted loop playsinline aria-label="Fluorescence microscopy time-lapse of a bacterial biofilm"></video>
+                <!-- TODO JB: replace with the real caption (organism, reporter, field of view, duration) -->
+                <figcaption>Experimental data, Q&#8209;Microbio 2026</figcaption>
+            </figure>
         </div>
     </header>
 
@@ -54,7 +56,10 @@
 
         <!-- About -->
         <section class="section grid" id="about">
-            <h2 class="section-label">About</h2>
+            <div class="about-side">
+                <h2 class="section-label">About</h2>
+                <img class="about-photo" src="photos/JeanBaptisteSaulnier_LCB_full.jpg" alt="Jean-Baptiste Saulnier">
+            </div>
             <p class="about-text">
                 I am a quantitative biologist investigating how collective phenomena emerge from the mechanics, signaling, and decision-making of individual bacterial cells. My work combines <strong>mathematical modeling</strong> and <strong>quantitative image analysis</strong> with <strong>microscopy</strong> and <strong>microfluidics</strong>.
             </p>

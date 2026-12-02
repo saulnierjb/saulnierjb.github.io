@@ -1,6 +1,7 @@
 /* ============================
    Variables
-   Neutral paper and ink, one muted green used sparingly.
+   Neutral paper and ink. The accent is the cyan of the header's
+   fluorescence movie, darkened for text on paper.
    ============================ */
 :root {
     --color-bg: #fcfcfb;
@@ -8,9 +9,13 @@
     --color-text-light: #62625f;
     --color-text-faint: #8d8d89;
     --color-rule: #e4e4e1;
-    --color-accent: #2f5d50;
+    --color-accent: #1f6b69;
     --color-nav-bg: #fcfcfb;
-    --color-canvas-line: rgba(27, 27, 26, 0.13);
+    --color-hero-bg: #070b0b;
+    --color-hero-text: #e9eeed;
+    --color-hero-muted: #8a9796;
+    --color-hero-rule: #34403f;
+    --color-hero-signal: #5fd3cc;
     --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
     --font-sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
     --font-mono: 'IBM Plex Mono', Menlo, monospace;
@@ -26,9 +31,9 @@
     --color-text-light: #a3a29d;
     --color-text-faint: #75746f;
     --color-rule: #2c2c2a;
-    --color-accent: #93bfae;
+    --color-accent: #7cc6c1;
     --color-nav-bg: #151514;
-    --color-canvas-line: rgba(230, 229, 225, 0.12);
+    --color-hero-bg: #070b0b;
 }
 
 *, *::before, *::after {
@@ -146,58 +151,90 @@ a:hover {
 [data-theme="dark"] .icon-moon { display: none; }
 
 /* ============================
-   Header
+   Header: a dark band that continues the background of the
+   fluorescence movie, so the data sits in it without a frame
    ============================ */
 .hero {
-    position: relative;
-    padding: 88px 0 72px;
-    border-bottom: 1px solid var(--color-rule);
-    overflow: hidden;
-}
-
-#bg-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    /* Cells stay faint behind the name and links, full strength in the margins */
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 560px), rgba(0, 0, 0, 0.2) calc(50% - 340px), rgba(0, 0, 0, 0.2) calc(50% + 340px), #000 calc(50% + 560px));
-    mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 560px), rgba(0, 0, 0, 0.2) calc(50% - 340px), rgba(0, 0, 0, 0.2) calc(50% + 340px), #000 calc(50% + 560px));
+    background: var(--color-hero-bg);
+    color: var(--color-hero-text);
+    padding: 72px 0;
 }
 
 .hero-grid {
-    position: relative;
-    align-items: end;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    column-gap: 64px;
+    align-items: center;
 }
 
-.hero-photo img {
-    display: block;
-    width: var(--label-width);
-    height: var(--label-width);
-    object-fit: cover;
-    border-radius: 2px;
-    filter: grayscale(0.15);
+.hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-hero-signal);
+    margin-bottom: 14px;
 }
 
 .hero-text h1 {
     font-family: var(--font-sans);
-    font-size: 2.6rem;
+    font-size: 3.4rem;
     font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    margin-bottom: 14px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
 }
 
-.hero-title {
-    font-size: 1.15rem;
-    font-style: italic;
+.hero-statement {
+    font-size: 1.45rem;
+    line-height: 1.4;
+    color: var(--color-hero-text);
+    max-width: 520px;
+    margin-bottom: 28px;
 }
 
 .hero-affiliation {
-    font-size: 1rem;
-    color: var(--color-text-light);
-    margin-bottom: 18px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-hero-muted);
+    margin-bottom: 20px;
+}
+
+.hero .hero-links a,
+.hero .link-button {
+    text-decoration-color: var(--color-hero-rule);
+}
+
+.hero .hero-links a:hover,
+.hero .link-button:hover {
+    color: var(--color-hero-signal);
+}
+
+.hero-media video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #000;
+}
+
+.hero-media figcaption {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-hero-muted);
+    margin-top: 10px;
+}
+
+/* ============================
+   About: the portrait sits in the label column
+   ============================ */
+.about-photo {
+    display: block;
+    width: 100%;
+    max-width: var(--label-width);
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-top: 16px;
+    filter: grayscale(0.15);
 }
 
 /* ============================
@@ -492,17 +529,25 @@ a:hover {
     }
 
     .hero {
-        padding: 48px 0 40px;
+        padding: 40px 0 32px;
     }
 
-    .hero-photo img {
-        width: 112px;
-        height: 112px;
-        margin-bottom: 20px;
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 28px;
     }
 
     .hero-text h1 {
-        font-size: 2rem;
+        font-size: 2.3rem;
+    }
+
+    .hero-statement {
+        font-size: 1.2rem;
+    }
+
+    .about-photo {
+        max-width: 112px;
+        margin-bottom: 20px;
     }
 
     .section {

@@ -60,111 +60,13 @@ toggle.addEventListener('click', () => {
     html.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
     updateThemeToggleLabel();
-    readColors();
-    drawCanvas(); // redraw with new colors
 });
 
 // ============================
-// Header canvas: rod-shaped cells drawn as hairline outlines,
-// drifting slowly along their long axis. Static if the visitor
-// asks for reduced motion.
+// Header movie: still image only if the visitor asks for reduced motion
 // ============================
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-let bacteria = [];
-let lineColor = '';
-
-function readColors() {
-    lineColor = getComputedStyle(document.documentElement).getPropertyValue('--color-canvas-line').trim();
+const heroVideo = document.getElementById('hero-video');
+if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
 }
-
-function resizeCanvas() {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-function generateBacteria() {
-    const rect = canvas.getBoundingClientRect();
-    // About one cell per 9000 px^2 of header
-    const count = Math.round((rect.width * rect.height) / 9000);
-    bacteria = [];
-    for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 0.04 + Math.random() * 0.06;
-        bacteria.push({
-            x: Math.random() * rect.width,
-            y: Math.random() * rect.height,
-            angle: angle,
-            length: 16 + Math.random() * 18,
-            width: 5 + Math.random() * 1.5,
-            speed: speed,
-            turn: (Math.random() - 0.5) * 0.0015,
-            septum: Math.random() < 0.15,
-        });
-    }
-}
-
-function drawRod(b) {
-    const r = b.width / 2;
-    const half = b.length / 2;
-    ctx.save();
-    ctx.translate(b.x, b.y);
-    ctx.rotate(b.angle);
-    ctx.beginPath();
-    ctx.moveTo(-half + r, -r);
-    ctx.lineTo(half - r, -r);
-    ctx.arc(half - r, 0, r, -Math.PI / 2, Math.PI / 2);
-    ctx.lineTo(-half + r, r);
-    ctx.arc(-half + r, 0, r, Math.PI / 2, (3 * Math.PI) / 2);
-    ctx.closePath();
-    if (b.septum) {
-        ctx.moveTo(0, -r);
-        ctx.lineTo(0, r);
-    }
-    ctx.stroke();
-    ctx.restore();
-}
-
-function drawCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    ctx.clearRect(0, 0, rect.width, rect.height);
-    ctx.strokeStyle = lineColor;
-    ctx.lineWidth = 0.9;
-    bacteria.forEach(drawRod);
-}
-
-function step() {
-    const rect = canvas.getBoundingClientRect();
-    const m = 30;
-    bacteria.forEach((b) => {
-        b.angle += b.turn;
-        b.x += Math.cos(b.angle) * b.speed;
-        b.y += Math.sin(b.angle) * b.speed;
-        if (b.x < -m) b.x = rect.width + m;
-        if (b.x > rect.width + m) b.x = -m;
-        if (b.y < -m) b.y = rect.height + m;
-        if (b.y > rect.height + m) b.y = -m;
-    });
-    drawCanvas();
-    requestAnimationFrame(step);
-}
-
-readColors();
-resizeCanvas();
-generateBacteria();
-if (reduceMotion) {
-    drawCanvas();
-} else {
-    step();
-}
-
-window.addEventListener('resize', () => {
-    resizeCanvas();
-    generateBacteria();
-    drawCanvas();
-});
