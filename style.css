@@ -33,26 +33,6 @@
     --tile-gap: var(--space-md);
 }
 
-[data-theme="dark"] {
-    color-scheme: dark;
-    --color-paper: oklch(21% 0.014 245);
-    --color-paper-2: oklch(24% 0.014 245);
-    --color-paper-3: oklch(28% 0.014 245);
-    --color-ink: oklch(93% 0.008 245);
-    --color-ink-2: oklch(86% 0.010 245);
-    --color-muted: oklch(73% 0.014 245);
-    --color-rule: oklch(34% 0.014 240);
-    --color-rule-2: oklch(72% 0.014 240);
-    --color-accent: oklch(76% 0.08 350);
-    --color-accent-2: oklch(82% 0.07 350);
-    --color-accent-ink: oklch(19% 0.02 245);
-    --color-focus: oklch(80% 0.09 350);
-    --color-sheet: oklch(25% 0.013 245);
-    --color-band: oklch(14% 0.014 245);
-    --color-canvas-dot: oklch(75% 0.04 220 / 0.07);
-    --color-canvas-line: oklch(75% 0.04 220 / 0.12);
-}
-
 html { scroll-padding-top: var(--space-3xl); }
 body { color: var(--color-ink-2); transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
 h1, h2, h3 { color: var(--color-ink); }
@@ -108,30 +88,6 @@ a:hover { text-decoration-thickness: 2px; }
 
 .nav-links a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
 .nav-links a:active { color: var(--color-accent-2); }
-
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: transparent;
-    border: var(--rule-hair) solid var(--color-rule);
-    border-radius: var(--radius-pill);
-    color: var(--color-ink-2);
-    cursor: pointer;
-    transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
-}
-
-.theme-toggle:hover { border-color: var(--color-ink); color: var(--color-ink); }
-.theme-toggle:active { transform: translateY(1px); }
-.theme-toggle:disabled { opacity: 0.55; cursor: not-allowed; }
-
-[data-theme="light"] .icon-sun { display: none; }
-[data-theme="dark"] .icon-moon { display: none; }
-[data-theme="light"] .icon-moon { display: block; }
-[data-theme="dark"] .icon-sun { display: block; }
 
 /* ============================
    Hero: the ink band. The photo, the name and the actions on one line,
@@ -692,7 +648,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
     .copy-tooltip { animation: none; }
-    .btn, .theme-toggle { transition: none; }
+    .btn { transition: none; }
 }
 
 /* ============================

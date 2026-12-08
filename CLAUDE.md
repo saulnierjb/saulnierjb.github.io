@@ -18,17 +18,18 @@ No build step, no dependencies, no package manager. Just edit and reload.
 ## Architecture
 
 - `index.html` — single-page structure with sections: hero, about, research, publications, contact
-- `style.css` — all styles with CSS custom properties in `:root` for light theme and `[data-theme="dark"]` for dark theme
-- `script.js` — scroll fade-in animations (IntersectionObserver), dark mode toggle (persisted in localStorage), animated background canvas (subtle cell network pattern)
-- Fonts loaded from Google Fonts: IBM Plex Sans (text) + Source Serif 4 (headings). Inter + Playfair Display and the beige/brown palette were dropped on 2026-12-02 because they are the default look of AI-made pages; keep away from them
-- Palette (2026-12-02): cool grey paper and a muted petrol blue accent (`--color-accent: #2e6170`); research and conference entries have no card frame, keywords are one grey line of text, not pills
-- Header movies (2026-12-02): JB's two lines of work, collective motion and cell polarity, as five movies under the photo (`.hero-themes`), all the same height (each tile's width comes from its `--ar` ratio). Web copies in `assets/hero/`, the source of each in `assets/hero/README.md`; the wide model movie is made by `myxo_plane_wide.py` in the presentations repo
-- Responsive design with a 640px mobile breakpoint
+- Design (2026-12-08): a full redesign with the Hallmark skill (`/hallmark`, shared in `~/.claude/skills/hallmark`), theme "Almanac". The stamp at the top of `style.css` records its decisions; `tokens.css` and `base.css` hold the Hallmark tokens and floor, `style.css` the page
+- `style.css` — all styles; colours and fonts only through the CSS custom properties in `:root` (and `tokens.css`)
+- `script.js` — scroll fade-in animations (IntersectionObserver), the movies' reduced-motion pause, and the background canvas of drifting rod-shaped cells (kept but hidden: `#bg-canvas { display: none; }`)
+- Fonts from Google Fonts: Hanken Grotesk (heads), Newsreader (text), IBM Plex Mono (small numerals). Inter + Playfair Display and the beige/brown palette were dropped on 2026-12-02 as the default look of AI-made pages; keep away from them. The CV (`cv_git`) uses the same two families and accent
+- Palette: cool slate paper, a dark ink band behind the hero, a soft plum accent (`--color-accent: oklch(45% 0.10 350)`). Light mode only: JB removed the dark-mode toggle on 2026-12-08 (the page is already dark enough, and a toggle reads as an AI-made page); do not add one back
+- Header movies (2026-12-02): JB's two lines of work, collective motion and cell polarity, as five movies on ONE row (`.hero-themes`, never split into two rows), all the same height (each tile's width comes from its `--ar` ratio). Web copies in `assets/hero/`, the source of each in `assets/hero/README.md`; the wide model movie is made by `myxo_plane_wide.py` in the presentations repo
+- Publications use the standard reference layout: title, authors, then venue and links on one line, no separate venue column
+- Responsive down to 375px; species names stay italic, even in headings (Hallmark flags it, the nomenclature wins)
 
 ## Theming
 
-- Light/dark mode controlled by `data-theme` attribute on `<html>`
-- All colors use CSS custom properties — update `:root` and `[data-theme="dark"]` blocks to change palette
+- All colors use CSS custom properties: change the `:root` block in `style.css` (and `tokens.css`) to change the palette
 - Background canvas colors also read from CSS variables (`--color-canvas-dot`, `--color-canvas-line`)
 
 ## Content conventions
