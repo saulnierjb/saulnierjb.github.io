@@ -35,14 +35,16 @@
 
     <!-- Hero: who, then the two lines of work shown with his own movies (sources in assets/hero/README.md) -->
     <header class="hero">
-        <div class="container lead-grid hero-themes">
+        <div class="container">
             <div class="intro">
                 <div class="hero-photo fade-in">
                     <img src="photos/JeanBaptisteSaulnier_LCB_full.jpg" alt="Jean-Baptiste Saulnier" width="144" height="144">
                 </div>
-                <h1 class="fade-in fade-in-delay-1">Jean&#8209;Baptiste Saulnier</h1>
-                <p class="hero-title">Quantitative Biologist</p>
-                <p class="hero-affiliation">Institute of Plant and Microbial Biology (IPMB)<br>Academia Sinica — Taipei, Taiwan</p>
+                <div class="intro-name">
+                    <h1 class="fade-in fade-in-delay-1">Jean&#8209;Baptiste Saulnier</h1>
+                    <p class="hero-title">Quantitative Biologist</p>
+                    <p class="hero-affiliation">Institute of Plant and Microbial Biology (IPMB)<br>Academia Sinica — Taipei, Taiwan</p>
+                </div>
                 <div class="hero-links">
                     <button type="button" class="btn btn-primary" id="email-hero">
                         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -61,6 +63,8 @@
                 </div>
             </div>
 
+            <!-- One row: the two lines of work side by side, every tile the same height -->
+            <div class="hero-themes">
             <div class="theme theme-collective fade-in fade-in-delay-2">
                 <h2 class="theme-title">Collective motion</h2>
                 <div class="theme-media">
@@ -74,12 +78,7 @@
                     </figure>
                 </div>
             </div>
-        </div>
-    </header>
 
-    <!-- The plate continues on the same band: the cell-polarity movies -->
-    <section class="plate">
-        <div class="container hero-themes">
             <div class="theme theme-polarity fade-in fade-in-delay-2">
                 <h2 class="theme-title">Cell polarity</h2>
                 <div class="theme-media">
@@ -97,8 +96,9 @@
                     </figure>
                 </div>
             </div>
+            </div>
         </div>
-    </section>
+    </header>
 
     <!-- Research, opened by the About statement -->
     <section class="section" id="research">
@@ -188,43 +188,58 @@
 
             <ol class="pub-list sheet">
                 <li class="pub-item fade-in">
-                    <p class="pub-title">
-                        Phase atlas geometry of reaction-diffusion systems underlies cell polarity transitions
-                    </p>
-                    <p class="pub-authors">
-                        W.&#8209;H. Wang, <strong>J.&#8209;B. Saulnier</strong>, C. Hinds, I. S. Hsu, K.&#8209;y. Lin, J.&#8209;g. Chiou
-                    </p>
-                    <p class="pub-journal"><span class="pub-venue">bioRxiv</span> <time class="pub-year">2026</time></p>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.64898/2026.11.30.770124" target="_blank" rel="noopener" class="pub-link">Preprint</a>
+                    <time class="pub-year">2026</time>
+                    <div class="pub-main">
+                        <p class="pub-title">
+                            Phase atlas geometry of reaction-diffusion systems underlies cell polarity transitions
+                        </p>
+                        <p class="pub-authors">
+                            W.&#8209;H. Wang, <strong>J.&#8209;B. Saulnier</strong>, C. Hinds, I. S. Hsu, K.&#8209;y. Lin, J.&#8209;g. Chiou
+                        </p>
+                        <div class="pub-journal">
+                            <span class="pub-venue">bioRxiv</span>
+                            <div class="pub-links">
+                                <a href="https://doi.org/10.64898/2026.11.30.770124" target="_blank" rel="noopener" class="pub-link">Preprint</a>
+                            </div>
+                        </div>
                     </div>
                 </li>
 
                 <li class="pub-item fade-in">
-                    <p class="pub-title">
-                        Mechanisms of spatial pattern transition in motile bacterial collectives
-                    </p>
-                    <p class="pub-authors">
-                        <strong>J.&#8209;B. Saulnier</strong>, M. Romanos, J. Schrohe, C. Cuzin, V. Calvez, T. Mignot
-                    </p>
-                    <p class="pub-journal"><span class="pub-venue">Nature Physics</span> <time class="pub-year">2026</time></p>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1038/s41567-026-03416-y" target="_blank" rel="noopener" class="pub-link">Paper</a>
-                        <a href="https://doi.org/10.1101/2024.10.28.620572" target="_blank" rel="noopener" class="pub-link">Preprint</a>
+                    <time class="pub-year">2026</time>
+                    <div class="pub-main">
+                        <p class="pub-title">
+                            Mechanisms of spatial pattern transition in motile bacterial collectives
+                        </p>
+                        <p class="pub-authors">
+                            <strong>J.&#8209;B. Saulnier</strong>, M. Romanos, J. Schrohe, C. Cuzin, V. Calvez, T. Mignot
+                        </p>
+                        <div class="pub-journal">
+                            <span class="pub-venue">Nature Physics</span>
+                            <div class="pub-links">
+                                <a href="https://doi.org/10.1038/s41567-026-03416-y" target="_blank" rel="noopener" class="pub-link">Paper</a>
+                                <a href="https://doi.org/10.1101/2024.10.28.620572" target="_blank" rel="noopener" class="pub-link">Preprint</a>
+                            </div>
+                        </div>
                     </div>
                 </li>
 
                 <li class="pub-item fade-in">
-                    <p class="pub-title">
-                        A new modeling approach of <em>Myxococcus xanthus</em> bacteria using polarity-based reversals
-                    </p>
-                    <p class="pub-authors">
-                        H. Bloch, V. Calvez, B. Gaudeul, L. Gouarin, A. Lefebvre-Lepot, T. Mignot, M. Romanos, <strong>J.&#8209;B. Saulnier</strong>
-                    </p>
-                    <p class="pub-journal"><span class="pub-venue">ESAIM: Proceedings and Surveys, 77, 25–45</span> <time class="pub-year">2024</time></p>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1051/proc/202477025" target="_blank" rel="noopener" class="pub-link">Paper</a>
-                        <a href="https://cnrs.hal.science/hal-04102694/" target="_blank" rel="noopener" class="pub-link">HAL</a>
+                    <time class="pub-year">2024</time>
+                    <div class="pub-main">
+                        <p class="pub-title">
+                            A new modeling approach of <em>Myxococcus xanthus</em> bacteria using polarity-based reversals
+                        </p>
+                        <p class="pub-authors">
+                            H. Bloch, V. Calvez, B. Gaudeul, L. Gouarin, A. Lefebvre-Lepot, T. Mignot, M. Romanos, <strong>J.&#8209;B. Saulnier</strong>
+                        </p>
+                        <div class="pub-journal">
+                            <span class="pub-venue">ESAIM: Proceedings and Surveys, 77, 25–45</span>
+                            <div class="pub-links">
+                                <a href="https://doi.org/10.1051/proc/202477025" target="_blank" rel="noopener" class="pub-link">Paper</a>
+                                <a href="https://cnrs.hal.science/hal-04102694/" target="_blank" rel="noopener" class="pub-link">HAL</a>
+                            </div>
+                        </div>
                     </div>
                 </li>
             </ol>

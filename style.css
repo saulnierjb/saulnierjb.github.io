@@ -1,5 +1,5 @@
 /* Hallmark · shape: Marquee Hero · genre: editorial · theme: Almanac (deal 1/3, seed quantitative-biologist-academic-homepage-958b·41a999a5·2026-12-08·r0) · redesign: full · draw: 71f862 · job: hire · copy: verbatim
- * hero: Banner (draw's Index swapped: the movie plate runs on below the fold, the cell-polarity row is the first section on the same band) · nav: edge-aligned (draw's search-led refused: a one-page site has nothing to search) · footer: colophon (draw's index columns refused: no sitemap) · imagery: his own microscopy and simulation movies · signature: the five movies set as one plate on the ink band
+ * hero: Banner (draw's Index swapped: photo, name and actions on one line, then all five movies on one row, the first section shows above the fold) · nav: edge-aligned (draw's search-led refused: a one-page site has nothing to search) · footer: colophon (draw's index columns refused: no sitemap) · imagery: his own microscopy and simulation movies · signature: the five movies set as one plate on the ink band
  * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the copy is kept word for word so the page argues only through its order: the movies lead, the about text opens Research, the sheet carries the papers */
 /* Hallmark · accent softened from chroma 0.18 to 0.10 (owner's rule: soft, low-contrast palettes) · species names stay italic inside headings (nomenclature, the owner's rule); 38i is Floor and cannot be waived, so it is reported, not hidden */
@@ -29,7 +29,7 @@
     --color-canvas-dot: oklch(45% 0.03 230 / 0.06);
     --color-canvas-line: oklch(45% 0.03 230 / 0.1);
     --nav-height: 64px;
-    --photo-size: 144px;
+    --photo-size: 120px;
     --tile-gap: var(--space-md);
 }
 
@@ -134,31 +134,28 @@ a:hover { text-decoration-thickness: 2px; }
 [data-theme="dark"] .icon-sun { display: block; }
 
 /* ============================
-   Hero: the ink band, his name beside the collective-motion movies,
-   the cell-polarity movies as a full row beneath; all tiles one height
+   Hero: the ink band. The photo, the name and the actions on one line,
+   then the five movies on one row: the collective-motion pair and the
+   cell-polarity three side by side, every tile the same height. Each
+   tile's width is its width-to-height ratio (--ar) times a common unit;
+   each group grows by the sum of its ratios, with its inner gaps as
+   basis, so the unit is the same in both groups.
    ============================ */
-.hero,
-.plate {
+.hero {
     background: var(--color-band);
     color: var(--color-band-muted);
+    padding-block: var(--space-2xl);
 }
 
-.hero { padding-block: var(--space-2xl); }
-.plate { padding-block: 0 var(--space-2xl); }
+.hero :focus-visible { outline-color: var(--color-band-focus); }
 
-.hero :focus-visible,
-.plate :focus-visible { outline-color: var(--color-band-focus); }
-
-.lead-grid {
+.intro {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: var(--photo-size) minmax(0, 1fr) auto;
     column-gap: var(--gap-columns);
-    row-gap: var(--space-2xl);
-    align-items: center;
+    align-items: end;
+    margin-bottom: var(--space-2xl);
 }
-
-.intro { grid-column: 1 / span 5; }
-.theme-collective { grid-column: 6 / -1; }
 
 .hero-photo img {
     width: var(--photo-size);
@@ -166,7 +163,6 @@ a:hover { text-decoration-thickness: 2px; }
     object-fit: cover;
     outline: var(--rule-hair) solid var(--color-band-rule);
     outline-offset: -1px;
-    margin-bottom: var(--space-lg);
 }
 
 .hero h1 {
@@ -174,31 +170,49 @@ a:hover { text-decoration-thickness: 2px; }
     font-size: var(--text-display-s);
     letter-spacing: -0.035em;
     line-height: 0.98;
-    max-width: 12ch;
+    max-width: none;
 }
 
 .hero-title {
-    margin-top: var(--space-md);
+    margin-top: var(--space-sm);
     font-size: var(--text-lead);
     color: var(--color-band-ink);
 }
 
 .hero-affiliation {
-    margin-top: var(--space-xs);
+    margin-top: var(--space-2xs);
     font-size: var(--text-md);
     color: var(--color-band-muted);
 }
 
 .hero-links {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: var(--space-sm);
-    margin-top: var(--space-xl);
+    gap: var(--space-xs);
 }
 
+.hero-links .btn {
+    min-height: 44px;
+    padding: 0 var(--space-md);
+}
+
+.hero-links .btn-icon {
+    width: 44px;
+    padding: 0;
+}
+
+.hero-themes {
+    display: flex;
+    gap: var(--space-xl);
+}
+
+.theme { min-width: 0; }
+.theme-collective { flex: 2 1 var(--tile-gap); }
+.theme-polarity { flex: 3.515 1 calc(var(--tile-gap) * 2); }
+
 .theme-title {
-    font-size: var(--text-title);
+    font-size: var(--text-lg);
     color: var(--color-band-ink);
     max-width: none;
     padding-bottom: var(--space-sm);
@@ -297,7 +311,7 @@ a:hover { text-decoration-thickness: 2px; }
    Sections
    ============================ */
 .section { padding-block: var(--section-gap) 0; }
-#research { padding-top: var(--section-gap-s); }
+#research { padding-top: var(--space-3xl); }
 #contact { padding-block: var(--section-gap-s) var(--section-gap); }
 
 .section-alt {
@@ -410,30 +424,37 @@ a:hover { text-decoration-thickness: 2px; }
 .research-note { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ============================
-   Publications: the printed sheet
+   Publications: the printed sheet, one reference per row as academic
+   pages set them: the year, then title, authors, venue and links
    ============================ */
 .sheet {
     background: var(--color-sheet);
     border-top: var(--rule-bar) solid var(--color-ink);
-    padding: var(--space-sm) var(--space-xl);
+    padding: var(--space-xs) var(--space-xl);
 }
 
 .pub-list { list-style: none; margin: 0; }
 
 .pub-item {
     display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 16rem) 11rem;
+    grid-template-columns: 4rem minmax(0, 1fr);
     column-gap: var(--gap-columns);
     align-items: baseline;
-    padding-block: var(--space-lg);
+    padding-block: var(--space-md);
     border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 .pub-item:first-child { border-top: none; }
 
+.pub-year {
+    font-family: var(--font-outlier);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: var(--color-ink);
+}
+
 .pub-title {
-    grid-column: 2;
-    grid-row: 1;
     font-family: var(--font-display);
     font-weight: 500;
     font-size: var(--text-lg);
@@ -442,39 +463,25 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .pub-authors {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: var(--space-xs);
+    margin-top: var(--space-2xs);
     font-size: var(--text-sm);
     color: var(--color-muted);
 }
 
 .pub-authors strong { font-weight: 500; color: var(--color-ink); }
 
-.pub-journal { display: contents; }
-
-.pub-year {
-    grid-column: 1;
-    grid-row: 1;
-    font-family: var(--font-outlier);
-    font-variant-numeric: tabular-nums;
-    font-size: var(--text-md);
-    font-weight: 500;
-    color: var(--color-ink);
+.pub-journal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-lg);
+    margin-top: var(--space-2xs);
 }
 
 .pub-venue {
-    grid-column: 3;
-    grid-row: 1;
     font-size: var(--text-sm);
     font-style: italic;
     color: var(--color-ink-2);
-}
-
-.pub-item > .pub-links {
-    grid-column: 4;
-    grid-row: 1;
-    justify-content: flex-end;
 }
 
 .pub-links {
@@ -692,10 +699,18 @@ a:hover { text-decoration-thickness: 2px; }
    Under 60rem: everything stacks in reading order
    ============================ */
 @media (max-width: 60rem) {
-    .intro,
-    .theme-collective { grid-column: 1 / -1; }
+    /* The two groups stack, each keeps its tiles on one row */
+    .hero-themes { flex-direction: column; gap: var(--space-xl); }
+    .theme-collective,
+    .theme-polarity { flex: none; }
 
-    .lead-grid { row-gap: var(--space-xl); }
+    .intro {
+        grid-template-columns: var(--photo-size) minmax(0, 1fr);
+        row-gap: var(--space-lg);
+        margin-bottom: var(--space-xl);
+    }
+
+    .hero-links { grid-column: 1 / -1; }
 
     .head-split .section-title,
     .about-text { grid-column: 1 / -1; }
@@ -709,11 +724,6 @@ a:hover { text-decoration-thickness: 2px; }
     .entry-body { grid-row: 2; }
 
     .research-card { padding-block: var(--space-xl); }
-
-    .pub-item { grid-template-columns: 4rem minmax(0, 1fr); }
-    .pub-title, .pub-authors { grid-column: 2; }
-    .pub-venue { grid-column: 2; grid-row: 3; margin-top: var(--space-xs); }
-    .pub-item > .pub-links { grid-column: 2; grid-row: 4; justify-content: flex-start; margin-top: var(--space-xs); }
 
     .contact-head,
     .contact-body { grid-column: 1 / -1; }
@@ -742,12 +752,10 @@ a:hover { text-decoration-thickness: 2px; }
 
     .sheet { padding-inline: var(--space-md); }
 
-    .pub-item { grid-template-columns: minmax(0, 1fr); }
-    .pub-year { grid-column: 1; grid-row: 1; }
-    .pub-title { grid-column: 1; grid-row: 2; margin-top: var(--space-2xs); }
-    .pub-authors { grid-column: 1; grid-row: 3; }
-    .pub-venue { grid-column: 1; grid-row: 4; }
-    .pub-item > .pub-links { grid-column: 1; grid-row: 5; }
+    .pub-item { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
+
+    :root { --photo-size: 88px; }
+    .hero h1 { font-size: var(--text-2xl); }
 
     .conf-card,
     .conf-list-item { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-2xs); }
