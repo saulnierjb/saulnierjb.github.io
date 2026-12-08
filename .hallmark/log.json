@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "marquee-hero",
+  "theme": "almanac",
+  "axes": "mid/grotesk-sans/chromatic-magenta",
+  "hero": "banner",
+  "nav": "edge-aligned",
+  "footer": "colophon",
+  "imagery": "own movies",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Solid|Tightly cropped to the grid|None",
+  "sections": [
+   "hero",
+   "plate",
+   "research rows",
+   "publications sheet",
+   "conferences index",
+   "contact"
+  ],
+  "signature": "five movies as one plate on the ink band",
+  "waived": [
+   "77"
+  ],
+  "prompt": "a quantitative biologist academic homepage",
+  "date": "2026-12-08"
+ }
+]
